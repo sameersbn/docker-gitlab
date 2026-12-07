@@ -214,7 +214,7 @@ services:
 
 ### Creating Backups
 
-Execute the rake task with a removeable container.
+Execute the rake task with a removable container.
 
 ```bash
 docker run --name gitlab -it --rm [OPTIONS] \

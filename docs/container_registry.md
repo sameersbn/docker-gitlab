@@ -294,7 +294,7 @@ Creating Backups is the same like without a container registry. I would recommen
 docker stop registry gitlab && docker rm registry gitlab
 ```
 
-Execute the rake task with a removeable container.
+Execute the rake task with a removable container.
 
 ```bash
 docker run --name gitlab -it --rm [OPTIONS] \
