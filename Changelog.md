@@ -3,6 +3,16 @@
 This file only reflects the changes that are made in this image. Please refer to the upstream GitLab [CHANGELOG](https://
 gitlab.com/gitlab-org/gitlab-foss/blob/master/CHANGELOG.md) for the list of changes in GitLab.
 
+## 19.5.10
+
+- gitlab: upgrade CE to v19.5.10
+- gitaly: upgrade to v19.5.10
+- gitlab-pages: upgrade to v19.5.10
+- golang: upgrade to v1.27.5
+- ruby: upgrade to v3.4.13
+- rubygems: upgrade to v4.1.2
+- ubuntu: upgrade to noble-20261120.1
+
 ## 19.5.9
 
 - gitlab: upgrade CE to v19.5.9
