@@ -17,9 +17,9 @@ ENV GITLAB_VERSION=${VERSION} \
     RAILS_ENV=production \
     NODE_ENV=production \
     NO_SOURCEMAPS=true \
-    # v19.x : minimum = 17.0, maximum = 17.x (currently 17.10, is 170010)
+    # v19.x : minimum = 17.0, maximum = 18.x (currently 18.7, is 180007)
     POSTGRESQL_SERVER_REQUIRED_VERSION_MINIMUM=170000 \
-    POSTGRESQL_SERVER_TESTED_VERSION_MAXIMUM=170011
+    POSTGRESQL_SERVER_TESTED_VERSION_MAXIMUM=180007
 
 ENV GITLAB_INSTALL_DIR="${GITLAB_HOME}/gitlab" \
     GITLAB_SHELL_INSTALL_DIR="${GITLAB_HOME}/gitlab-shell" \
