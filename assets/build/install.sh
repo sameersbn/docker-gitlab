@@ -92,9 +92,28 @@ exec_as_git git config --global receive.advertisePushOptions true
 exec_as_git git config --global advice.detachedHead false
 exec_as_git git config --global --add safe.directory /home/git/gitlab
 
-# shallow clone gitlab-foss
+download_gitlab_archive() (
+  set -o pipefail
+  api="https://gitlab.com/api/v4/projects/gitlab-org%2Fgitlab-foss/repository"
+  revision=$(curl -fsSL "${api}/tags/v${GITLAB_VERSION}" |
+    python3 -c 'import json, sys; print(json.load(sys.stdin)["commit"]["id"])')
+  [[ ${revision} =~ ^[0-9a-f]{40}$ ]] || exit 1
+  echo "Downloading gitlab-foss archive at ${revision}..."
+  exec_as_git mkdir "${GITLAB_INSTALL_DIR}"
+  curl -fsSL "${api}/archive.tar.gz?sha=${revision}" |
+    exec_as_git tar -xz --strip-components=1 -C "${GITLAB_INSTALL_DIR}"
+  [[ $(cat "${GITLAB_INSTALL_DIR}/VERSION") == "${GITLAB_VERSION}" ]] || exit 1
+  # GitLab reads REVISION when the source tree has no .git directory.
+  echo "${revision}" | exec_as_git tee "${GITLAB_INSTALL_DIR}/REVISION" >/dev/null
+)
+
+# GitLab.com may reject the pack request under load even for a shallow clone.
 echo "Cloning gitlab-foss v.${GITLAB_VERSION}..."
-exec_as_git git clone -q -b v${GITLAB_VERSION} --depth 1 ${GITLAB_CLONE_URL} ${GITLAB_INSTALL_DIR}
+if ! error=$(exec_as_git git clone -q -b "v${GITLAB_VERSION}" --depth 1 "${GITLAB_CLONE_URL}" "${GITLAB_INSTALL_DIR}" 2>&1); then
+  echo "${error}" >&2
+  [[ ${error} == *"GitLab is currently unable to handle this request due to load"* ]] || exit 1
+  download_gitlab_archive
+fi
 
 find "${GITLAB_BUILD_DIR}/patches/gitlabhq" -name "*.patch" | while read -r patch_file; do
   printf "Applying patch %s for gitlab-foss...\n" "${patch_file}"
