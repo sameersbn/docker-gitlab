@@ -227,10 +227,10 @@ cp ${GITLAB_BUILD_DIR}/config/database.yml.postgresql ${GITLAB_INSTALL_DIR}/conf
 chown ${GITLAB_USER}: ${GITLAB_INSTALL_DIR}/config/database.yml
 
 # Installs nodejs packages required to compile webpack
-exec_as_git yarn install --production --pure-lockfile
+corepack enable
+exec_as_git yarn workspaces focus --all --production
 
 echo "Compiling assets. Please be patient, this could take a while..."
-exec_as_git node scripts/frontend/infection_scanner/infection_scanner.mjs
 exec_as_git bundle exec rake gitlab:assets:compile USE_DB=false SKIP_STORAGE_VALIDATION=true NODE_OPTIONS="--max-old-space-size=8192"
 
 # remove auto generated ${GITLAB_DATA_DIR}/config/secrets.yml
