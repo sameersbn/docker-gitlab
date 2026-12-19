@@ -8,7 +8,9 @@ gitlab.com/gitlab-org/gitlab-foss/blob/master/CHANGELOG.md) for the list of chan
 - gitlab: upgrade CE to v19.7.0
 - gitaly: upgrade to v19.7.0
 - gitlab-pages: upgrade to v19.7.0
+- gitlab-shell: upgrade to v14.63.0
 - yarn: upgrade to 4
+- ubuntu: upgrade to noble-20261214
 
 ## 19.6.4
 
