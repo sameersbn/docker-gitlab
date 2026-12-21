@@ -460,7 +460,7 @@ gitlab_configure_mail_delivery() {
       SMTP_OPENSSL_VERIFY_MODE
 
     case ${SMTP_AUTHENTICATION} in
-      "") exec_as_git sed -i "/{{SMTP_AUTHENTICATION}}/d" ${GITLAB_SMTP_CONFIG} ;;
+      ""|false|none) exec_as_git sed -i "s/{{SMTP_AUTHENTICATION}}/nil/g" \${GITLAB_SMTP_CONFIG} ;;
       *) update_template ${GITLAB_SMTP_CONFIG} SMTP_AUTHENTICATION ;;
     esac
 
