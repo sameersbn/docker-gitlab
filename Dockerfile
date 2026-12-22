@@ -1,15 +1,15 @@
-FROM ubuntu:noble-20261120.1
+FROM ubuntu:noble-20261214
 
-ARG VERSION=19.6.4
+ARG VERSION=19.7.0
 
 ENV GITLAB_VERSION=${VERSION} \
     RUBY_VERSION=3.4.13 \
     RUBY_SOURCE_SHA256SUM="d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a" \
     RUBYGEMS_VERSION=4.1.2 \
     GOLANG_VERSION=1.27.5 \
-    GITLAB_SHELL_VERSION=14.61.0 \
-    GITLAB_PAGES_VERSION=19.6.4 \
-    GITALY_SERVER_VERSION=19.6.4 \
+    GITLAB_SHELL_VERSION=14.63.0 \
+    GITLAB_PAGES_VERSION=19.7.0 \
+    GITALY_SERVER_VERSION=19.7.0 \
     GITLAB_USER="git" \
     GITLAB_HOME="/home/git" \
     GITLAB_LOG_DIR="/var/log/gitlab" \
@@ -42,8 +42,6 @@ RUN set -ex && \
  && echo 'deb [signed-by=/etc/apt/keyrings/postgres.gpg] http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list \
  && wget --quiet -O - https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
  && echo 'deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_22.x nodistro main' > /etc/apt/sources.list.d/nodesource.list \
- && wget --quiet -O - https://dl.yarnpkg.com/debian/pubkey.gpg | gpg --dearmor -o /etc/apt/keyrings/yarn.gpg \
- && echo 'deb [signed-by=/etc/apt/keyrings/yarn.gpg] https://dl.yarnpkg.com/debian/ stable main' > /etc/apt/sources.list.d/yarn.list \
  && wget --quiet -O - https://nginx.org/keys/nginx_signing.key | gpg --dearmor -o /etc/apt/keyrings/nginx-archive-keyring.gpg \
  && echo "deb [signed-by=/etc/apt/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu noble nginx" >> /etc/apt/sources.list.d/nginx.list \
  && printf "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n" >> /etc/apt/preferences.d/99nginx \
@@ -54,7 +52,7 @@ RUN set -ex && \
       meson \
       nginx openssh-server redis-tools \
       postgresql-client-17 postgresql-client-18 \
-      python3 python3-docutils nodejs yarn gettext-base graphicsmagick \
+      python3 python3-docutils nodejs gettext-base graphicsmagick \
       libpq5 zlib1g libyaml-dev libssl-dev libgdbm-dev libre2-dev \
       libreadline-dev libncurses5-dev libffi-dev curl openssh-server libxml2-dev libxslt-dev \
       libcurl4-openssl-dev libicu-dev libkrb5-dev rsync python3-docutils pkg-config cmake \
