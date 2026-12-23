@@ -1,7 +1,7 @@
 # This is a configuration file for kas that contains the default values for the settings.
 # It DOES NOT contain all the possible configuration knobs.
 # The source of truth is kascfg.proto.
-# It contains all the fields and documentation them.
+# It contains all the fields and documentation for them.
 # If you are looking for a setting, start from the ConfigurationFile message in:
 # - the proto file kascfg.proto.
 # - the generated documentation in kascfg_proto_docs.md.
@@ -42,6 +42,7 @@ api:
     max_connection_age: 7200s
     network: tcp
     authentication_secret_file: {{GITLAB_AGENT_KAS_API_LISTEN_AUTHENTICATION_SECRET_FILE}}  # required
+discovery: {}
 gitaly:
   global_api_rate_limit:
     bucket_size: 70
@@ -54,12 +55,13 @@ gitlab:
   external_url: {{GITLAB_SCHEME}}://{{GITLAB_HOST}}
   authentication_secret_file: {{GITLAB_AGENT_KAS_GITLAB_AUTHENTICATION_SECRET_FILE}} # required
   api_rate_limit:
-    bucket_size: 250
-    refill_rate_per_second: 50
+    bucket_size: 500
+    refill_rate_per_second: 200
 modules: {}
 observability:
   event_reporting_period: 300s
-  google_profiler: {}
+  google_profiler:
+    service_name: gitlab-kas
   listen:
     address: 127.0.0.1:8151
     network: tcp
@@ -81,6 +83,7 @@ private_api:
     max_connection_age: 7200s
     network: tcp
     authentication_secret_file: {{GITLAB_AGENT_KAS_PRIVATE_API_LISTEN_AUTHENTICATION_SECRET_FILE}}
+outbound_requests: {}
 redis:
   dial_timeout: 5s
   key_prefix: gitlab-kas
