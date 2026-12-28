@@ -63,7 +63,7 @@
     - [Amazon Web Services (AWS) Remote Backups](#amazon-web-services-aws-remote-backups)
     - [Google Cloud Storage (GCS) Remote Backups](#google-cloud-storage-gcs-remote-backups)
     - [Rake Tasks](#rake-tasks)
-    - [Import Repositories](#import-repositories)
+    - [Import Project Exports](#import-project-exports)
     - [Upgrading](#upgrading)
     - [Shell Access](#shell-access)
 - [Monitoring](#monitoring)
